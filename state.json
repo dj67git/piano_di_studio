@@ -116,8 +116,8 @@
     },
     {
       "data": "17 dic",
-      "cap1": true,
-      "cap2": true,
+      "cap1": false,
+      "cap2": false,
       "frase": "sei stata bravissima devina mia. comunque vada domani sono tanto fiero di te, ti voglio bene <3"
     }
   ]
