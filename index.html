@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Per Deva</title>
+<style>
+:root{--bg:#fbf3e6;--card:#fffaf1;--ink:#3b1f26;--muted:#8a6f72;--accent:#9b2f45;--gold:#c8962e;--lock:#ecdfcc;--line:#e6d5bb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1e1316;--card:#2a1b20;--ink:#f6e9dc;--muted:#b69ea1;--accent:#e0647e;--gold:#e5b857;--lock:#33242a;--line:#4a343b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+header{text-align:center;margin-bottom:22px}
+.kicker{letter-spacing:.2em;text-transform:uppercase;font-size:12px;color:var(--gold)}
+h1{font-size:clamp(30px,8vw,46px);margin:6px 0 4px;color:var(--accent)}
+header p{margin:0;color:var(--muted);font-style:italic}
+.bar{height:8px;border-radius:99px;background:var(--lock);margin:18px auto 6px;max-width:360px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--accent));transition:width .6s}
+.count{font-size:13px;color:var(--muted);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+@media (max-width:520px){.grid{grid-template-columns:repeat(3,1fr)}}
+.box{aspect-ratio:1;border-radius:16px;border:1.5px solid var(--line);background:var(--lock);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;cursor:default;padding:4px}
+.n{font-size:30px;font-weight:700;line-height:1}
+.d{font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ic{font-size:15px;opacity:.7}
+.box.ready{background:var(--card);color:var(--accent);border-color:var(--gold);cursor:pointer;animation:glow 2.2s infinite}
+.box.ready .ic{opacity:1}
+.box.seen{background:var(--accent);color:#fff;border-color:var(--accent);cursor:pointer}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(200,150,46,0)}50%{box-shadow:0 0 0 6px rgba(200,150,46,.25)}}
+.ov{position:fixed;inset:0;background:rgba(30,15,20,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal{background:var(--card);border:2px solid var(--gold);border-radius:22px;max-width:420px;width:100%;padding:30px 26px;text-align:center;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.modal .big{font-size:44px;color:var(--accent)}
+.modal .dt{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.modal p{font-size:20px;line-height:1.5;margin:0 0 22px;white-space:pre-wrap}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:99px;padding:10px 22px;font:inherit;cursor:pointer}
+.err{text-align:center;color:var(--muted);margin-top:30px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var app=document.getElementById('app'),days=null,seen=[];
+try{seen=JSON.parse(localStorage.getItem('deva-seen')||'[]')}catch(e){}
+function markSeen(i){if(seen.indexOf(i)<0){seen.push(i);try{localStorage.setItem('deva-seen',JSON.stringify(seen))}catch(e){}}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function isOpen(d){return d.cap1===true&&d.cap2===true}
+function parts(d){var p=String(d.data).split(' ');return{n:p[0],m:p.slice(1).join(' ')}}
+
+function render(){
+  app.innerHTML='';
+  var h=el('header');
+  h.appendChild(el('div','kicker','28 novembre – 17 dicembre'));
+  h.appendChild(el('h1',null,'Per Deva'));
+  h.appendChild(el('p',null,'Due capitoli al giorno, una casella alla volta.'));
+  if(!days){app.appendChild(h);app.appendChild(el('p','err','Sto caricando…'));return}
+  var done=days.filter(isOpen).length;
+  var bar=el('div','bar'),fill=el('i');fill.style.width=(done/days.length*100)+'%';bar.appendChild(fill);h.appendChild(bar);
+  h.appendChild(el('div','count',done+' di '+days.length+' caselle aperte'));
+  app.appendChild(h);
+  var g=el('div','grid');
+  days.forEach(function(d,i){
+    var o=isOpen(d),s=o&&seen.indexOf(i)>=0,p=parts(d);
+    var b=el('button','box'+(o?(s?' seen':' ready'):''));
+    b.appendChild(el('span','n',p.n));
+    b.appendChild(el('span','d',p.m));
+    b.appendChild(el('span','ic',o?(s?'♥':'✦'):'🔒'));
+    if(o)b.onclick=function(){showModal(i)};
+    g.appendChild(b);
+  });
+  app.appendChild(g);
+}
+
+function showModal(i){
+  markSeen(i);
+  var d=days[i],ov=el('div','ov'),m=el('div','modal');
+  m.appendChild(el('div','dt',d.data));
+  m.appendChild(el('div','big','♥'));
+  m.appendChild(el('p',null,d.frase));
+  var c=el('button','btn','Chiudi');
+  function close(){ov.remove();render()}
+  c.onclick=close;ov.onclick=function(e){if(e.target===ov)close()};
+  m.appendChild(c);ov.appendChild(m);document.body.appendChild(ov);
+}
+
+async function load(){
+  try{
+    var r=await fetch('state.json?t='+Date.now(),{cache:'no-store'});
+    var j=await r.json();
+    var old=JSON.stringify(days);
+    days=j.giorni;
+    if(JSON.stringify(days)!==old&&!document.querySelector('.ov'))render();
+  }catch(e){
+    if(!days){app.innerHTML='';app.appendChild(el('p','err','Non riesco a caricare il calendario. Riprova tra poco.'))}
+  }
+}
+render();load();setInterval(load,60000);
+</script>
+</body>
+</html>
