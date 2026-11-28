@@ -2,7 +2,7 @@
   "giorni": [
     {
       "data": "28 nov",
-      "cap1": false,
+      "cap1": true,
       "frase": "Prima casella andata, forza Devina :)"
     },
     {
