@@ -44,7 +44,7 @@ var app=document.getElementById('app'),days=null,seen=[];
 try{seen=JSON.parse(localStorage.getItem('deva-seen')||'[]')}catch(e){}
 function markSeen(i){if(seen.indexOf(i)<0){seen.push(i);try{localStorage.setItem('deva-seen',JSON.stringify(seen))}catch(e){}}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function isOpen(d){return d.cap1===true&&d.cap2===true}
+function isOpen(d){return d.cap1===true}
 function parts(d){var p=String(d.data).split(' ');return{n:p[0],m:p.slice(1).join(' ')}}
 
 function render(){
