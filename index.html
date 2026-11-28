@@ -52,7 +52,7 @@ function render(){
   var h=el('header');
   h.appendChild(el('div','kicker','28 novembre – 17 dicembre'));
   h.appendChild(el('h1',null,'Per Deva'));
-  h.appendChild(el('p',null,'Due capitoli al giorno, una casella alla volta.'));
+  h.appendChild(el('p',null,'Una casella alla volta supererai questo esame :)'));
   if(!days){app.appendChild(h);app.appendChild(el('p','err','Sto caricando…'));return}
   var done=days.filter(isOpen).length;
   var bar=el('div','bar'),fill=el('i');fill.style.width=(done/days.length*100)+'%';bar.appendChild(fill);h.appendChild(bar);
