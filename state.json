@@ -12,8 +12,8 @@
     },
     {
       "data": "30 nov",
-      "cap1": false,
-      "frase": "Ultima casella di novembre"
+      "cap1": true,
+      "frase": "Ultima casella di novembre :)"
     },
     {
       "data": "1 dic",
