@@ -17,7 +17,7 @@
     },
     {
       "data": "1 dic",
-      "cap1": false,
+      "cap1": true,
       "frase": "Sono sicuro che ce la farai"
     },
     {
@@ -53,7 +53,7 @@
     {
       "data": "8 dic",
       "cap1": false,
-      "frase": "Fine della cambusa, oggi bisogna fare l'albero di Natale"
+      "frase": "Fine della cambusa, albero di Natale già fatto"
     },
     {
       "data": "9 dic",
