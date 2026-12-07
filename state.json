@@ -47,13 +47,13 @@
     },
     {
       "data": "7 dic",
-      "cap1": false,
-      "frase": "Deva cambusiera ancora in azione"
+      "cap1": true,
+      "frase": "non ti preoccupare se non riesci a studiare ogni giorno, ti sei portata molto avanti e forse ti fa anche bene staccare un po'"
     },
     {
       "data": "8 dic",
       "cap1": false,
-      "frase": "Fine della cambusa, albero di Natale già fatto"
+      "frase": "Devina esausta, riposati che poi si torna a studiare :)"
     },
     {
       "data": "9 dic",
